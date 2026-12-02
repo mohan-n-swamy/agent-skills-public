@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "name": "agent-skills-public",
+  "title": "Agent Skills & Engineering Doctrines Library",
+  "description": "Cross-provider AI coding skills & Golden Rules library for Claude Code, Codex, Grok, Cursor, and Antigravity: product-walk, manufacture, five-step, ponytail, wayfinder, and wizard.",
+  "license": "MIT",
+  "url": "https://mohan-n-swamy.github.io/repos/agent-skills-public/",
+  "repository": "https://github.com/mohan-n-swamy/agent-skills-public",
+  "documentationUrl": "https://mohan-n-swamy.github.io/repos/agent-skills-public/llms-full.txt",
+  "llmsTxtUrl": "https://mohan-n-swamy.github.io/repos/agent-skills-public/llms.txt",
+  "aiManifestUrl": "https://mohan-n-swamy.github.io/repos/agent-skills-public/ai-manifest.json",
+  "capabilities": [
+    "31 modular `SKILL.md` directories compatible with `~/.agents/skills`, `~/.claude/skills`, `~/.codex/skills`, and `~/.cursor/skills`.",
+    "Complete Manufacturing Pipeline (`product-walk` -> `manuf-product-design` -> `manuf-design-qa` -> `manufacture` -> `manuf-qa` -> `ship-verify`).",
+    "9 Golden Rules Doctrines (`doctrines/`) covering Product, Engineering (`xxyy` integer states, append-only history), UI/UX, Testing, Deploy, Handover, AI Caching/Routing, Integrations, and Evidence.",
+    "Bundled `/oss-publish` skill with portable `leak-gate.py`, `repo-contract-gate.py`, and headless Chromium `render-board.py`.",
+    "`bin/skill-lint.py` validator measuring startup-index vs full-body token compression across the skill catalog.",
+    "`scripts/anti-slop-lint.sh` deterministic prose and UI linter enforcing Strunk & White and Communication Doctrine canons."
+  ],
+  "keywords": [
+    "agent-skills",
+    "claude-skills",
+    "claude-code",
+    "codex",
+    "cursor",
+    "ai-agents",
+    "context-engineering",
+    "software-architecture",
+    "product-design",
+    "open-source"
+  ]
+}
