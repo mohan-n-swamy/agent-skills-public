@@ -40,7 +40,7 @@ Make work flow, kill variation, build quality in, improve forever. Answer from t
 ## Maps to Mohan's doctrine & NorthstarOps
 - **Standardized work + kaizen** = mechanism-over-intention + restructure-over-patch; **stop-the-line** = V-gate (stop & fix on defect).
 - **Common vs special cause** = data-fluency (noise vs signal; don't tamper) + Noise (decision hygiene).
-- **Checklists for high-stakes** = your rigor checklists + claim-vgate; directly ORG-applicable (phlebo SOPs, lab QC, report accuracy).
+- **Checklists for high-stakes** = your rigor checklists + claim-vgate; directly ORG-applicable (field SOPs, quality control, output accuracy).
 - **Go and see (genchi genbutsu)** = probe-real-data + "go and look" (Drucker/Decisions).
 
 > Built via `/book-distill` 2026-06-07 (Codex synthesis). Fold future ops/quality books here.

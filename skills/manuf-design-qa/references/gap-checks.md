@@ -58,7 +58,7 @@ For each `manifest.json` component + each ui_screen:
 Run when other `specs/*` exist:
 
 ```bash
-python3 ~/.claude/scripts/lint-pack-coherence.py <repo-root>   # if available
+python3 ~/.claude/skills/manuf-product-design/tools/lint-pack-coherence.py <repo-root>   # if available
 ```
 
 MISS → FAIL with seam detail.

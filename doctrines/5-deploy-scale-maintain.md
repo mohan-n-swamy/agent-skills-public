@@ -35,5 +35,5 @@ Getting it live, keeping it alive, and knowing when it is not.
 
 ## Changelog
 
-- 2026-08-21 — created. D11 added from the ITAM decision to run on personal infrastructure with a planned handover.
+- 2026-08-21 — created. D11 added from a decision to run on personal infrastructure with a planned handover.
 - 2026-09-28 — Retired D7; superseded by I16.

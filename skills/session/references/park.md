@@ -80,7 +80,7 @@ Shared helper: `~/.claude/scripts/session-state.sh`
 
 Slug = kebab of the **main job** this session owns (not the repo name).
 
-- Good: `007-keypool-learning`, `daily-template-fold`, `riya-shadow-pii`
+- Good: `007-keypool-learning`, `daily-template-fold`, `shadow-mode-pii`
 - Bad: `session`, `work`, `hub-checker` (repo-level — collides)
 
 If two sessions already live under `.session/` and no slug is obvious from the primary objective → **ask once**: "Session name for this park?" then slugify.

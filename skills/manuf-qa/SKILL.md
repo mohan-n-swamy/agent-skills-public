@@ -2,12 +2,9 @@
 name: manuf-qa
 pillar: truth
 description: |
-  Build/runtime QA for the manufacturing pipeline AFTER assemble (and HARD before merge/deploy). Reads pack + built code + optional live env. Scores design fidelity (built vs auteur packs), data wiring (no dummies), execution completeness, performance, UI. Troubleshoots toward A+++ execution. For **plan gaps before assemble**, use **manuf-design-qa**. Triggers: "/manuf-qa", "did manufacture implement the design", "is data wired for real", "pre-prod UI QA", "pre-merge QA", after assemble, before production. SKIP WHEN: pack not built yet (manuf-design-qa) or no pack (investigate). Shared ~/.agents/skills (Claude · Codex · Grok).
+  Build/runtime QA for the manufacturing pipeline AFTER assemble (and HARD before merge/deploy). Reads pack + built code + optional live env. Scores design fidelity (built vs auteur packs), data wiring (no dummies), execution completeness, performance, UI. Troubleshoots toward A+++ execution. For **plan gaps before assemble**, use **manuf-design-qa**. Triggers: "/manuf-qa", "did manufacture implement the design", "is data wired for real", "pre-prod UI QA", "pre-merge QA", after assemble, before production. SKIP WHEN: pack not built yet (manuf-design-qa) or no pack (investigate).
 ---
 
-> **BOUND BY THE COMMUNICATION DOCTRINE — `~/.agents/communication-doctrine.md`. Read it before applying anything below.**
-> **P** give this reader the answer first, then the depth · **C1** one idea, then a period · **C2** simple words when they are exact; do not decorate · **C3** literal first, parallel only if exact · **C4** pieces and order, do not build the picture · **C5** end on the last thing they need · **C6** write, then pass through the canons, then produce.
-> The rules are stated ONCE, in the doctrine. This skill cites the IDs and must not restate them. Writing to the world only. Session replies stay caveman. Any rule below that cannot serve P is decoration — drop it for that case and say so.
 
 # /manuf-qa — A+++ build/runtime QA (post-assemble · pre-merge · pre-deploy)
 
@@ -23,7 +20,7 @@ description: |
 | `manuf-design-qa` | After pack authoring; assemble step 0 | Assemble / pack merge |
 | **`manuf-qa` (this)** | After assemble; before PR merge & prod deploy | Merge / deploy claim |
 
-**Shared skill tree:** `~/.agents/skills/manuf-qa/` — hardlink/symlink into Claude · Codex · Grok.
+**Install location:** `~/.claude/skills/manuf-qa/`.
 
 ## When to invoke
 
@@ -51,7 +48,7 @@ PACK=specs/NNN-feature/
 
 ### 1–7. Score layers
 
-**Read** [`references/layers.md`](references/layers.md) + [`references/hardening-and-perf.md`](references/hardening-and-perf.md) and run layers **1–7** plus `qa-hardening-audit` (Security/Perf/Hygiene). Do not invent checks from memory.
+**Read** [`references/layers.md`](references/layers.md) + [`references/hardening-and-perf.md`](references/hardening-and-perf.md) and run layers **1–7** plus `qa-hardening-audit` when you have it (optional tool, not shipped in this kit; without it, do the Security/Perf/Hygiene checks in `hardening-and-perf.md` by hand). Do not invent checks from memory.
 
 ### Output + stamp
 
@@ -64,8 +61,8 @@ bash ~/.claude/hooks/manuf-qa-stamp.sh check manuf-qa specs/NNN-feature --min=A
 
 | Installed command gate | Min | Module |
 |---|---|---|
-| Merge PR | **A** | `modules/manuf-merge-qa.sh` (recognised commands with packs in scope) |
-| Prod deploy | **A+++** + `--env=prod` | `modules/manuf-prod-qa.sh` (recognised commands with packs in scope) |
+| Merge PR | **A** | your own merge gate (optional; not shipped) (recognised commands with packs in scope) |
+| Prod deploy | **A+++** + `--env=prod` | your own deploy gate (optional; not shipped) (recognised commands with packs in scope) |
 
 Typed human bypasses: `manuf-qa-ok` (merge) · `manuf-prod-qa-ok` (prod; merge bypass does **not** unlock prod).
 
@@ -75,10 +72,10 @@ Typed human bypasses: `manuf-qa-ok` (merge) · `manuf-prod-qa-ok` (prod; merge b
 2. **Evidence before grade** — every FAIL has file:line or probe.  
 3. **Don't silently re-plan** — surface fixes; user chooses.  
 4. **Prod is special** — fixtures-only ≠ A+++ when env=prod.  
-5. **Stamp or it didn't happen** — require `.qa/manuf-qa.json`; installed `modules/manuf-merge-qa.sh` and `modules/manuf-prod-qa.sh` check recognised commands with packs in scope. They trust stamps, do not bind them to commits or fetch remote refs, and do not gate completion claims.
+5. **Stamp or it didn't happen** — require `.qa/manuf-qa.json`; installed your own merge gate (optional; not shipped) and your own deploy gate (optional; not shipped) check recognised commands with packs in scope. They trust stamps, do not bind them to commits or fetch remote refs, and do not gate completion claims.
 
 ## Related
 
 - `manuf-design-qa` · `manuf-product-design` · `manufacture`  
-- `frontend-taste` · `auteur` · `ship-verify` · claim-vgate · `stress-test`  
-- `hooks/manuf-pack-validate.sh` · `manuf-qa-stamp.sh` · `modules/manuf-merge-qa.sh` · `modules/manuf-prod-qa.sh`
+- `frontend-taste` (optional, not shipped) · `auteur` · `ship-verify` · claim-vgate · `stress-test`  
+- `hooks/manuf-pack-validate.sh` · `manuf-qa-stamp.sh` · your own merge gate (optional; not shipped) · your own deploy gate (optional; not shipped)

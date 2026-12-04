@@ -49,6 +49,6 @@ Discovery surfaces (when no wired service covers the need): **[public-apis](http
 
 ## Changelog
 
-- 2026-08-21 — created at Mohan's request alongside the capability lookup, after the ITAM build surfaced integration-heavy requirements (HRMS sync, vendor licence APIs, MDM feed, warranty lookups).
+- 2026-08-21 — created at Mohan's request alongside the capability lookup, after an internal build surfaced integration-heavy requirements (HRMS sync, vendor licence APIs, MDM feed, warranty lookups).
 - 2026-08-21 — I9 clarified as evidence-not-authority (reconciles with I8); I21 added — dated revalidation cadence for critical integrations.
 - 2026-09-28 — Removed I16’s back-reference to retired D7; I16 is the canonical reconciliation rule.

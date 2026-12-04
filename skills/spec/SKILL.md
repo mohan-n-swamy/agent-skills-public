@@ -6,9 +6,6 @@ description: |
 
 ---
 
-> **BOUND BY THE COMMUNICATION DOCTRINE — `~/.agents/communication-doctrine.md`. Read it before applying anything below.**
-> **P** give this reader the answer first, then the depth · **C1** one idea, then a period · **C2** simple words when they are exact; do not decorate · **C3** literal first, parallel only if exact · **C4** pieces and order, do not build the picture · **C5** end on the last thing they need · **C6** write, then pass through the canons, then produce.
-> The rules are stated ONCE, in the doctrine. This skill cites the IDs and must not restate them. Writing to the world only. Session replies stay caveman. Any rule below that cannot serve P is decoration — drop it for that case and say so.
 
 # /spec — scaffold a durable, end-first feature spec
 
@@ -16,18 +13,18 @@ description: |
 
 ## When to invoke
 
-- Any build spanning **>1 session** or run **unattended** (overnight-build queue, People Desk, voc waves, anything resumed across `/clear`).
+- Any build spanning **>1 session** or run **unattended** (an overnight build queue, a multi-wave data pipeline, anything resumed across `/clear`).
 - Before generating a task list for non-trivial work.
 
-**Skip** for: surgical 1-file changes, typos, log lines, throwaway scratch (those don't earn the ceremony — same bar as rigor-protocol's trivial-skip).
+**Skip** for: surgical 1-file changes, typos, log lines, throwaway scratch (those don't earn the ceremony).
 
 ## The discipline this serves
 
-Discipline (gate hook retired 2026-07-31): never write `specs/<feature>/tasks.md` until the sibling `spec.md` has a populated `## End-State` AND `## Success Criteria`. This skill makes that path the easy path: it scaffolds the spec with those two sections first, derived **backward from the gold artifact** (People Desk method), never forward from tasks.
+Discipline (no gate hook enforces this): never write `specs/<feature>/tasks.md` until the sibling `spec.md` has a populated `## End-State` AND `## Success Criteria`. This skill makes that path the easy path: it scaffolds the spec with those two sections first, derived **backward from the gold artifact**, never forward from tasks.
 
 ## Steps
 
-1. **Resolve the feature name** from the user's args → a 2-4-word kebab slug (e.g. `people-desk-tier1`). If none given, ask one short question.
+1. **Resolve the feature name** from the user's args → a 2-4-word kebab slug (e.g. `invoice-extraction-tier1`). If none given, ask one short question.
 2. **Find the repo root** of the current project (the `claude projects/**` dir you're working in, or cwd). Specs live at `<repo>/specs/`.
 3. **Compute the next number**: list `specs/`, take `max(NNN)+1` zero-padded to 3 (`001`, `002`, …). New dir = `specs/<NNN>-<slug>/`.
 4. **Write `spec.md`** from the template below. Leave the `[NEEDS CLARIFICATION: …]` placeholders in End-State + Success Criteria — fill them with real content before writing tasks.md (do NOT pre-fill with filler).
@@ -114,15 +111,15 @@ Discipline (gate hook retired 2026-07-31): never write `specs/<feature>/tasks.md
 ## Notes
 
 - The split is load-bearing: **spec = WHAT/WHY + End-State + Success Criteria · plan = HOW + stack · tasks = checklist w/ file paths**.
-- Do not `specify init` (the spec-kit toolkit) — this skill is the kept pattern; the toolkit was rejected for DRY. See [[feedback-spec-kit-net-adds]] and `engineering hub/wiki/spec-driven-development.md`.
+- Do not `specify init` (the spec-kit toolkit) — this skill is the kept pattern; the toolkit was rejected for DRY. See [[feedback-spec-kit-net-adds]] and `code workshop/wiki/spec-driven-development.md`.
 - Pair with `/stress-test` once the spec is filled (order and presence are agent discipline; stress-test checks quality).
 
 ## Examples
 
 **Example 1 — new multi-session build**
-> User: `/spec people-desk tier-1 extraction`
-> Action: find repo root, see `specs/` has `001-…` → next is `002`. Create `specs/002-people-desk-tier1/spec.md` + `plan.md` from templates. Do not create `tasks.md`.
-> Report: "Created `specs/002-people-desk-tier1/{spec.md, plan.md}`. Next: fill `## End-State` (the ideal tracker — e.g. 5 InfraLead rows matching the gold) and `## Success Criteria` (e.g. SC-001 NOISE precision ≥ 0.9), working backward from the gold. Write `tasks.md` only after those are real; no hook enforces this order."
+> User: `/spec invoice-extraction tier-1`
+> Action: find repo root, see `specs/` has `001-…` → next is `002`. Create `specs/002-invoice-extraction-tier1/spec.md` + `plan.md` from templates. Do not create `tasks.md`.
+> Report: "Created `specs/002-invoice-extraction-tier1/{spec.md, plan.md}`. Next: fill `## End-State` (the ideal tracker — e.g. 5 sample rows matching the gold) and `## Success Criteria` (e.g. SC-001 NOISE precision ≥ 0.9), working backward from the gold. Write `tasks.md` only after those are real; no hook enforces this order."
 
 **Example 2 — trying to skip ahead (agent must stop)**
 > Agent fills only the user's ask into spec.md, leaves End-State as `[NEEDS CLARIFICATION]`, then tries to Write `specs/002-…/tasks.md`.
@@ -134,12 +131,12 @@ Discipline (gate hook retired 2026-07-31): never write `specs/<feature>/tasks.md
 
 ## Troubleshooting
 
-- **"spec-gate blocked my tasks.md write"** — that hook was retired. Check any current error for its actual source. Still fill the sibling `spec.md` End-State and Success Criteria before writing tasks; `spec-gate-ok` is not a wired bypass.
+- **"a hook blocked my tasks.md write"** — check the error for its actual source. Fill the sibling `spec.md` End-State and Success Criteria before writing tasks.
 - **"the gate didn't fire"** — no task-write gate is installed. The `specs/<feature>/` layout does not enforce this discipline.
 - **"what number do I use?"** — `max(existing NNN) + 1`, zero-padded to 3. If `specs/` is empty, start at `001`.
-- **"plan.md and tasks.md both gated?"** — neither write is gated by spec-gate. Fill plan and tasks after the spec's End-State + Criteria are real.
+- **"are plan.md and tasks.md gated?"** — no. Fill plan and tasks after the spec's End-State + Criteria are real.
 
 ## Related
-- `~/.claude/rules/design-discipline.md` §8 — the doctrine
+- your project's rules file — the design-discipline rule this skill follows
 - `/park` — session-side twin (resume-state.md)
 - `/stress-test` — quality gate after the spec is real

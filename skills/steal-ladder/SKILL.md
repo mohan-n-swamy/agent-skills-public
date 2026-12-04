@@ -4,21 +4,18 @@ description: "Evaluate and absorb someone else's tool, skill, mechanism, or reso
 argument-hint: "[url, repo, or description of the thing you saw]"
 ---
 
-> **BOUND BY THE COMMUNICATION DOCTRINE — `~/.agents/communication-doctrine.md`. Read it before applying anything below.**
-> **P** give this reader the answer first, then the depth · **C1** one idea, then a period · **C2** simple words when they are exact; do not decorate · **C3** literal first, parallel only if exact · **C4** pieces and order, do not build the picture · **C5** end on the last thing they need · **C6** write, then pass through the canons, then produce.
-> The rules are stated ONCE, in the doctrine. This skill cites the IDs and must not restate them. Writing to the world only. Session replies stay caveman. Any rule below that cannot serve P is decoration — drop it for that case and say so.
 
 # Steal Ladder — absorb mechanisms, catalog resources, adopt software deliberately
 
 The failure this prevents: same-day installing every shiny thing, ending with a rig you don't understand and can't maintain. The ladder converts impulse into capability. Nothing gets adopted the day it's seen without passing its track's gate.
 
-**The outcome rule (Mohan, 2026-08-31): "useful" ends as a working component, not a note.** A record is the floor, not the result. Whatever the track, a useful verdict is only done when there is something runnable: SOFTWARE → installed, wired into the skill tree, smoke-tested · MECHANISM → extracted into a real hook/script/skill and verified against its acceptance check · RESOURCE → captured to Open Brain AND linked from the surface that owns its class, so a future session reaches it by search, not memory. If none of those is achievable, the honest verdict is "not actually useful enough" — record and drop.
+**The outcome rule (2026-08-31): "useful" ends as a working component, not a note.** A record is the floor, not the result. Whatever the track, a useful verdict is only done when there is something runnable: SOFTWARE → installed, wired into the skill tree, smoke-tested · MECHANISM → extracted into a real hook/script/skill and verified against its acceptance check · RESOURCE → captured to your notes AND linked from the surface that owns its class, so a future session reaches it by search, not memory. If none of those is achievable, the honest verdict is "not actually useful enough" — record and drop.
 
 ## Three tracks (pick at SEE; an item can occupy more than one)
 
 - **MECHANISM** — the classic ladder below: something inside the tool (a loop, a gate, a file format, a prompt shape) fixes a rig failure. Lift the piece, never the whole rig.
-- **RESOURCE** — a genuinely useful reference, dataset, or site (e.g. public-apis, ihatepdf.cv). There is nothing to lift and nothing to install; the whole job is *findability and trust notes*: capture it to Open Brain, record it in the ladder note with its caveats (license, privacy posture, what it's good for / not for), and link it from the surface that owns its class if one exists. A resource with no capture is rediscovered by luck, not by the rig.
-- **SOFTWARE** — a tool worth running as-is (e.g. archify as a visualization skill, OpenLogi as a desktop app). Gate, all required: it does a recurring job Mohan actually has · maintained and licensed · install is reversible with a stated rollback · trust surface understood (permissions, network calls, phone-home — disabled where possible) · smoke-tested after install. Install deliberately: pinned version, documented location, attribution in the record. A trial period with a named decision date beats a permanent install by default.
+- **RESOURCE** — a genuinely useful reference, dataset, or site (e.g. public-apis, ihatepdf.cv). There is nothing to lift and nothing to install; the whole job is *findability and trust notes*: capture it to your notes, record it in the ladder note with its caveats (license, privacy posture, what it's good for / not for), and link it from the surface that owns its class if one exists. A resource with no capture is rediscovered by luck, not by design.
+- **SOFTWARE** — a tool worth running as-is (e.g. archify as a visualization skill, OpenLogi as a desktop app). Gate, all required: it does a recurring job the user actually has · maintained and licensed · install is reversible with a stated rollback · trust surface understood (permissions, network calls, phone-home — disabled where possible) · smoke-tested after install. Install deliberately: pinned version, documented location, attribution in the record. A trial period with a named decision date beats a permanent install by default.
 
 ## The rungs (run in order; stop at any rung and the thing dies — that's a feature)
 
@@ -45,7 +42,7 @@ Given a URL/name: fetch/clone into the throwaway dir → read the source → ide
 
 ## Changelog
 
-- 2026-08-31 — broadened from rig-mechanisms-only to three tracks (MECHANISM / RESOURCE / SOFTWARE), after the archify + OpenLogi + public-apis + ihatepdf session showed useful software and references had no honest verdict slot ("recorded" was a shoehorn). New statuses: referenced, trialing, adopted. — Mohan
+- 2026-08-31 — broadened from rig-mechanisms-only to three tracks (MECHANISM / RESOURCE / SOFTWARE), after the archify + OpenLogi + public-apis + ihatepdf session showed useful software and references had no honest verdict slot ("recorded" was a shoehorn). New statuses: referenced, trialing, adopted. — the user
 
 ## The test
 

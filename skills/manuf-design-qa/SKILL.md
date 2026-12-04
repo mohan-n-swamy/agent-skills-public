@@ -2,12 +2,9 @@
 name: manuf-design-qa
 pillar: truth
 description: |
-  Plan-side QA for a manuf-product-design pack BEFORE assemble or merge of the pack PR. Reads PRD, PR-FAQ, TASTE-BRIEF, auteur design/, ui-flow, architecture (HLD), lld, components, risks, verification, manifest. Finds gaps in the plan itself: missing screens, design not cited in HLD/LLD, components that don't implement mocks, dummy data without STOP, incomplete journeys, incoherent DAG, verification recipes missing design/data checks. Use when: "/manuf-design-qa", "QA the design pack", "gaps in the plan", "is the pack ready to assemble", "design pack review", after product-design before `/manufacture assemble`. SKIP WHEN: code already built (use manuf-qa) or no pack yet. Shared ~/.agents/skills (Claude · Codex · Grok).
+  Plan-side QA for a manuf-product-design pack BEFORE assemble or merge of the pack PR. Reads PRD, PR-FAQ, TASTE-BRIEF, auteur design/, ui-flow, architecture (HLD), lld, components, risks, verification, manifest. Finds gaps in the plan itself: missing screens, design not cited in HLD/LLD, components that don't implement mocks, dummy data without STOP, incomplete journeys, incoherent DAG, verification recipes missing design/data checks. Use when: "/manuf-design-qa", "QA the design pack", "gaps in the plan", "is the pack ready to assemble", "design pack review", after product-design before `/manufacture assemble`. SKIP WHEN: code already built (use manuf-qa) or no pack yet.
 ---
 
-> **BOUND BY THE COMMUNICATION DOCTRINE — `~/.agents/communication-doctrine.md`. Read it before applying anything below.**
-> **P** give this reader the answer first, then the depth · **C1** one idea, then a period · **C2** simple words when they are exact; do not decorate · **C3** literal first, parallel only if exact · **C4** pieces and order, do not build the picture · **C5** end on the last thing they need · **C6** write, then pass through the canons, then produce.
-> The rules are stated ONCE, in the doctrine. This skill cites the IDs and must not restate them. Writing to the world only. Session replies stay caveman. Any rule below that cannot serve P is decoration — drop it for that case and say so.
 
 # /manuf-design-qa — plan gaps in the manuf pack (pre-assemble)
 
@@ -16,7 +13,7 @@ description: |
 **Progressive load:** gap tables → [`references/gap-checks.md`](references/gap-checks.md). Output/stamp/rubric → [`references/output-and-grades.md`](references/output-and-grades.md).  
 *2026-08-02 steal-ladder: tiered loader (LifeOS progressive-disclosure pattern).*
 
-**Shared skill:** `~/.agents/skills/manuf-design-qa/` → Claude · Codex · Grok.
+**Install location:** `~/.claude/skills/manuf-design-qa/`.
 
 ## When manufacture/product-design must call this
 
@@ -44,7 +41,7 @@ INVALID → overall **F**; list errors; stop (do not grade softer layers as PASS
 If `specs/NNN-feature/walk/map.json` exists, also run:
 
 ```bash
-python3 ~/.claude/scripts/walk-check.py specs/NNN-feature
+python3 ~/.claude/skills/product-walk/tools/walk-check.py specs/NNN-feature
 ```
 
 Non-zero exit (open product-walk counts > 0) → cap grade at **C** until walked to zero.

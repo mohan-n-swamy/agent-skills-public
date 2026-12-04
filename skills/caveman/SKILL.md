@@ -10,30 +10,27 @@ description: >
 pillar: efficiency
 ---
 
-> **BOUND BY THE COMMUNICATION DOCTRINE — `~/.agents/communication-doctrine.md`. Read it before applying anything below.**
-> **P** give this reader the answer first, then the depth · **C1** one idea, then a period · **C2** simple words when they are exact; do not decorate · **C3** literal first, parallel only if exact · **C4** pieces and order, do not build the picture · **C5** end on the last thing they need · **C6** write, then pass through the canons, then produce.
-> The rules are stated ONCE, in the doctrine. This skill cites the IDs and must not restate them. Writing to the world only. Session replies stay caveman. Any rule below that cannot serve P is decoration — drop it for that case and say so.
 
 > **SCOPE — read before using.** Caveman exists for one reason: **save output tokens.** Explicit invocation only.
 >
-> **What it does NOT license.** It never says use cumbersome words, loaded phrasing, or flourishes. Fewer tokens and plain language are the same direction. If prose came out dense while this mode was on, that was the writer adding difficulty, not the mode asking for it. Bound by `~/.agents/communication-doctrine.md` — clarity is not the thing being traded away.
+> **What it does NOT license.** It never says use cumbersome words, loaded phrasing, or flourishes. Fewer tokens and plain language are the same direction. If prose came out dense while this mode was on, that was the writer adding difficulty, not the mode asking for it. Bound by your project's communication rules, if any — clarity is not the thing being traded away.
 >
-> **The real trade.** Token cost is on the sender's side; the doctrine measures efficiency on the reader's. So use this where Mohan has decided cheap output is worth more than an easy read: status pings, mechanical confirmations, long low-stakes loops he is skimming.
+> **The real trade.** Token cost is on the sender's side; the doctrine measures efficiency on the reader's. So use this where the user has decided cheap output is worth more than an easy read: status pings, mechanical confirmations, long low-stakes loops he is skimming.
 >
 > **Not for:** explanation, teaching, design rationale, feedback — anything he must understand on the first read or still hold next week.
 >
-> **Never as a standing `outputStyle`.** It was the global default until 2026-08-22, so every session opened clipped whether or not he wanted it. Removed from all three settings files that day. If he wants it, he will ask.
+> **Never as a standing `outputStyle` or global default.** A standing default makes every session open clipped whether or not the user wants it. If they want it, they will ask.
 
-## The GR6 fence (why this skill is not a style)
+## The fence (why this skill is not a style)
 
-`caveman` deliberately breaks grammar, diction and formatting. **GR6 bans exactly that as a style.** This skill survives only inside a fence, and the fence is not negotiable:
+`caveman` deliberately breaks grammar, diction and formatting. **Good communication rules ban exactly that as a standing style.** This skill survives only inside a fence, and the fence is not negotiable:
 
-- **It is sender-side economy, not reader-side.** It saves OUTPUT TOKENS — the writer's cost, never the reader's processing (GR2 measures at the receiver). It is therefore never an efficiency win in the doctrine's sense.
+- **It is sender-side economy, not reader-side.** It saves OUTPUT TOKENS — the writer's cost, never the reader's processing (efficiency is measured at the receiver). It is therefore never an efficiency win in the doctrine's sense.
 - **Explicit invocation only.** Never a standing default. Never inferred from "be brief", "save tokens", or a long session.
-- **Never for explanation.** If the job is to make a human understand something, this skill is the wrong tool — compression raises their load while lowering my cost, which is GR0 inverted.
-- **Never for anything a third party reads.** Notes, docs, messages, commits, specs: full conventional English (GR6).
+- **Never for explanation.** If the job is to make a human understand something, this skill is the wrong tool — compression raises their load while lowering my cost, which inverts the rule to write for the audience's needs.
+- **Never for anything a third party reads.** Notes, docs, messages, commits, specs: full conventional English.
 
-Valid use is narrow: Mohan has explicitly asked for compressed output, for himself, for material he will not need to re-read later.
+Valid use is narrow: the user has explicitly asked for compressed output, for himself, for material he will not need to re-read later.
 
 # Caveman — output style
 
@@ -118,6 +115,6 @@ Resume caveman after the clear part is delivered.
 </boundaries>
 
 <chain>
-- This skill is the only caveman surface (output style `output-styles/caveman.md` retired 2026-11-06; AGENTS.md binds the Efficiency pack)
-- Anchored canon: `~/.agents/communication-doctrine.md` GR2 (minimise the reader's effort), the Efficiency pillar's home
+- This skill is the only caveman surface (do not also install it as an output style; keep any efficiency rules in your project's AGENTS.md)
+- Anchored canon: your project's communication rules (minimise the reader's effort), if you keep any
 </chain>

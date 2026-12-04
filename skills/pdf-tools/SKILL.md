@@ -1,6 +1,6 @@
 ---
 name: pdf-tools
-description: "Local PDF chores — merge, split (page ranges), compress — via Ghostscript. No uploads, no accounts, no watermark; safe for confidential documents (ORG contracts, medical, financial). Use when Mohan asks to merge/combine PDFs, extract pages, shrink a PDF, or instead of pasting a PDF into an online tool. Triggers: 'merge these PDFs', 'compress this PDF', 'extract pages N-M', 'split pdf', 'shrink this pdf'."
+description: "Local PDF chores — merge, split (page ranges), compress — via Ghostscript. No uploads, no accounts, no watermark; safe for confidential documents (contracts, medical, financial). Use when the user asks to merge/combine PDFs, extract pages, shrink a PDF, or instead of pasting a PDF into an online tool. Triggers: 'merge these PDFs', 'compress this PDF', 'extract pages N-M', 'split pdf', 'shrink this pdf'."
 argument-hint: "[merge|split|compress] <files...>"
 ---
 

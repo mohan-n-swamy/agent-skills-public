@@ -22,5 +22,5 @@ What gets built, for whom, and why. Nothing downstream may exist that the PRD do
 
 ## Changelog
 
-- 2026-08-21 — created; P6/P7 added from the ITAM scoping decision (whole product for laptops + software, then stabilise, then slivers).
+- 2026-08-21 — created; P6/P7 added from an asset-tracking product's scoping decision (whole product for laptops + software, then stabilise, then slivers).
 - 2026-08-21 — P2 scoped to new product bets after the Codex adversarial review; maintenance changes need issue + expected behaviour + verification, not a PRD.

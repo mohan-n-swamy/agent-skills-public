@@ -6,9 +6,6 @@ description: |
 
 ---
 
-> **BOUND BY THE COMMUNICATION DOCTRINE — `~/.agents/communication-doctrine.md`. Read it before applying anything below.**
-> **P** give this reader the answer first, then the depth · **C1** one idea, then a period · **C2** simple words when they are exact; do not decorate · **C3** literal first, parallel only if exact · **C4** pieces and order, do not build the picture · **C5** end on the last thing they need · **C6** write, then pass through the canons, then produce.
-> The rules are stated ONCE, in the doctrine. This skill cites the IDs and must not restate them. Writing to the world only. Session replies stay caveman. Any rule below that cannot serve P is decoration — drop it for that case and say so.
 
 # /stress-test — post-design rigor gate
 
@@ -41,7 +38,7 @@ What inputs / states / sequences haven't been considered? Cold start. Empty inpu
 Forces simplicity-vs-elaboration justification. If the half-resource version is *almost as good*, the elaborate version is probably over-engineered. State the tradeoff explicitly.
 
 ### Q4 — Tenets and boundary conditions checked?
-Walk `~/.agents/AGENTS.md` §Reliability rules (the boundary conditions that replaced `foundations.md §boundary_conditions`):
+Walk your project's reliability rules (boundary conditions):
 - **Cover** — designed for the union of cases, not one user pattern?
 - **Restructure-over-patch** — is this patch #4 on a surface that needs restructure?
 - **Cadence** — probe how often this fires / surfaces / matters
@@ -196,7 +193,7 @@ Intended weekly audit (not scheduled or enforced): count designs shipped without
 
 ## Why this exists
 
-2026-05-03 — Mohan repeatedly observed that proposals were not being stress-tested. He named the missing discipline: hypothesis-first, advisor-invocation, pre-mortem 4Q + best-reason-to-fail, iterate-the-loop. This skill is the durable mechanism that codifies the discipline so no future session needs to be told the same lesson.
+2026-05-03 — the user repeatedly observed that proposals were not being stress-tested. He named the missing discipline: hypothesis-first, advisor-invocation, pre-mortem 4Q + best-reason-to-fail, iterate-the-loop. This skill is the durable mechanism that codifies the discipline so no future session needs to be told the same lesson.
 
 ## Provenance
 

@@ -3,7 +3,7 @@
 
    Verify with two tables, both in the pack, because the claim of MECE has to be provable: a **coverage table** (one row per entity, showing which screen captures its attributes and moves its states — collective exhaustiveness) and an **ownership matrix** (one row per entity, one column per screen, marked write or read, with no attribute written twice — mutual exclusivity).
 
-   Worked example: `cpo-ticketing-dashboard/specs/005-itam-assets/` (`ENTITY-MODEL.md`, `SCENARIO-MATRIX.md`, `SCREEN-LIST.md`). There a narrative-derived inventory of 15 screens became 35 once entities were exhausted, and the frame found three entities nothing had — **vendor** (a warranty claim needs a counterparty), **contract** (renewal needs something to attach to), **asset model** (failure data needs somewhere to aggregate, or "is this SKU a lemon" cannot be asked).
+   Worked example: an asset-management dashboard pack (`ENTITY-MODEL.md`, `SCENARIO-MATRIX.md`, `SCREEN-LIST.md`). There a narrative-derived inventory of 15 screens became 35 once entities were exhausted, and the frame found three entities nothing had — **vendor** (a warranty claim needs a counterparty), **contract** (renewal needs something to attach to), **asset model** (failure data needs somewhere to aggregate, or "is this SKU a lemon" cannot be asked).
 
 3c. **ACTOR CAPABILITY CATALOGUES + END-TO-END FLOWS (HARD, same gate as 3b).** 3b proves every *entity* is represented. It does not prove any *person* can finish a job. Both axes are required, and they fail differently: an entity gap ships a fact nothing can record; an actor gap ships a product where each screen is defensible and nobody can complete their work.
 
@@ -20,54 +20,54 @@
 
    Worked example: this frame produced per-actor catalogues for employee, manager and HOD, IT lead, finance, security and sysadmin, and leadership, plus a fulfilment ladder and a refusals catalogue. The actor pass found what the entity pass could not: capabilities whose owning screen existed but had been specified as a view.
 
-3d. **THE TWO WALKS AND THE SECOND READ (HARD, before any screen is drawn — 2026-11-23). This step is the `product-walk` skill: invoke it.** It adds to this skill and does not replace any other step. 3a to 3c prove the map covers every flow, entity and actor. They do not prove that a person can act, verify and report, or that a step says what its screen shows. The two walks do. The method is in `~/.agents/skills/product-walk/references/walk.md` and the principles are in `~/.agents/skills/product-walk/references/principles.md`. Read both before walking.
+3d. **THE TWO WALKS AND THE SECOND READ (HARD, before any screen is drawn — 2026-11-23). This step is the `product-walk` skill: invoke it.** It adds to this skill and does not replace any other step. 3a to 3c prove the map covers every flow, entity and actor. They do not prove that a person can act, verify and report, or that a step says what its screen shows. The two walks do. The method is in `~/.claude/skills/product-walk/references/walk.md` and the principles are in `~/.claude/skills/product-walk/references/principles.md`. Read both before walking.
 
    - **Principles first.** The product has one principles file, locked by the owner before the walk starts. Every reader cites it.
    - **Re-engineering first.** Where the product replaces a process that already runs, run the `five-step` skill on it before anything is mapped: question every requirement, delete, simplify, speed up, automate, in that order. Only what survives is mapped.
    - **Walk forwards, box by box.** A big box is a life stage. A small box is one person making one decision or taking one action. Both get a map, written from the side of the person in the box. Every box, every element in it and everything a person tracks is defined by seven questions: why, who, what, when, where, how, how much. Every element has two screens: the one it is brought on and the one it is used on. Master data is an element: one list for the whole product says who keeps each rate, list, template and limit, on which screen, and how it is first loaded.
-   - **Eleven subjects, every walk (2026-11-25).** The counts cannot see a subject the map never raised. So nine subjects are answered in the map, or written "not needed" with the reason: the whole set (the programme, the fleet), readers who only watch, measures, feeders, a dossier per main entity, time, uploaded evidence, rules, and exits. Two more are made by code: the hand-offs inside each stage and a checklist per person. An open subject counts in W2. The list is in `~/.agents/skills/product-walk/references/walk.md` section 13.
+   - **Eleven subjects, every walk (2026-11-25).** The counts cannot see a subject the map never raised. So nine subjects are answered in the map, or written "not needed" with the reason: the whole set (the programme, the fleet), readers who only watch, measures, feeders, a dossier per main entity, time, uploaded evidence, rules, and exits. Two more are made by code: the hand-offs inside each stage and a checklist per person. An open subject counts in W2. The list is in `~/.claude/skills/product-walk/references/walk.md` section 13.
    - **Pivot the map around each person.** Every row that names them, in order, is the flow that is theirs. It gives their home, their messages and their walkthrough.
    - **Walk backwards, one sheet per actor,** against that flow. Who and when. Each need in their words. Every need sorted into three views: act, verify and report. Each view has fixed checks, and each check is answered yes, no or not needed, with a quote.
    - **Then one sheet per step.** The nine-line step sheet, then the five-word test: lean, simple, elegant, efficient, thoughtful.
    - **The second read.** Every "no", every failed word and every proposed cut is attacked by a different provider than the one that made it. A claim refuted with a quote is dropped.
    - **Three checks against the world.** One outcome number with a baseline and a target. Each role's flow confirmed by a named person who holds the role, or waived by the owner with a reason. The size of the map, its adds and its cuts recorded every round.
-   - **What comes back.** The PRD text, flow charts (whole product, per stage, per person), each person's flow, user stories, the screen list with what each screen does and why, screens in words, the master data list, the must-not list, a checklist per person, the hand-offs per stage and the reader matrix. Shapes: `~/.agents/skills/product-walk/references/outputs.md`.
-   - **Done is counts, not a judgement:** the eight counts of `~/.agents/skills/product-walk/references/walk.md` at zero, and two rounds running that find nothing new. A round that finds something does not count as one of the two, so a walk whose first round found anything has at least three rounds.
+   - **What comes back.** The PRD text, flow charts (whole product, per stage, per person), each person's flow, user stories, the screen list with what each screen does and why, screens in words, the master data list, the must-not list, a checklist per person, the hand-offs per stage and the reader matrix. Shapes: `~/.claude/skills/product-walk/references/outputs.md`.
+   - **Done is counts, not a judgement:** the eight counts of `~/.claude/skills/product-walk/references/walk.md` at zero, and two rounds running that find nothing new. A round that finds something does not count as one of the two, so a walk whose first round found anything has at least three rounds.
    - **The walk writes drafts and questions. It cuts nothing, rules nothing and locks nothing.** A need with no view, and a view with nothing in it, each go to the owner as one question with a recommendation.
-   - **Workers run with tools off.** What a worker must read goes inside the prompt, never as a path. A prompt for Grok stays under 90,000 characters.
+   - **Workers run with tools off.** What a worker must read goes inside the prompt, never as a path. Keep each prompt under the target model's context limit.
    - **Scaling.** A small feature gets the same sheets for its few roles and steps, by one reader and one attacker, in one sitting. The full fan-out is for a product-sized PRD.
 
    **The walk comes before lock gate #1, for every PRD.** Written here or adopted, the PRD is locked only after the counts are zero (step 3e). A PRD that was locked before this rule keeps its lock: each fix the walk finds there is a dated revision under it, ruled by the owner (see "The design writes back to the PRD"). Either way step 4 does not start until the counts are zero.
 
-   **The counts are one fixed file, checked by a script.** Every walk, one sitting or fan-out, writes `walk/counts.json`: one entry per round with the walker, the attacker, the eight counts and the number of new claims that stood. `python3 ~/.claude/scripts/walk-check.py specs/NNN-feature` exits 0 only when the last round's counts are all zero, the last two rounds added no claim that stood, and no round used one provider for both reads. It also needs the three checks against the world. `manuf-pack-validate.sh` runs it, so a pack with an unfinished walk is INVALID. The file's shape is in `~/.agents/skills/product-walk/references/walk.md` section 8.
+   **The counts are one fixed file, checked by a script (or by hand).** Every walk, one sitting or fan-out, writes `walk/counts.json`: one entry per round with the walker, the attacker, the eight counts and the number of new claims that stood. A check passes only when the last round's counts are all zero, the last two rounds added no claim that stood, and no round used one provider for both reads. It also needs the three checks against the world. Treat a pack with an unfinished walk as not ready. The file's shape is in the `product-walk` skill's `references/walk.md` (section 8), if installed.
 
    A pack with no step that a person takes (backend-only) records step 3d as not needed, with its reason (at least 15 characters), in `walk/counts.json`. If a person acts on its output, checks it or reads it, the walk applies. A slice pack points at the product folder's walk in the same file.
 
    The sheets, the claims and the counts go under `walk/` in the pack folder. They are words. No mock-up, schema or code is made at this step.
 
-3e. **USER LOCK GATE #1 (after the walk).** Run `python3 ~/.claude/scripts/walk-check.py specs/NNN-feature`. On exit 0, recommend lock and present PRD + PR-FAQ with the counts. Loop until the user explicitly answers LOCKED. Then stamp both files with a `Locked: YYYY-MM-DD by <user>` line. Stamp ONLY on explicit user lock — self-stamping defeats the gate; `manuf-pack-validate.sh` REJECTS an unstamped pack. Never recommend lock while the check exits 1: put what is open to the user as questions instead.
+3e. **USER LOCK GATE #1 (after the walk).** Check the walk counts. When they pass, recommend lock and present PRD + PR-FAQ with the counts. Loop until the user explicitly answers LOCKED. Then stamp both files with a `Locked: YYYY-MM-DD by <user>` line. Stamp ONLY on explicit user lock — self-stamping defeats the gate; `manuf-pack-validate.sh` REJECTS an unstamped pack. Never recommend lock while the check fails: put what is open to the user as questions instead.
 
    **After the lock the order is fixed: the design and the UI first (step 4), then the architecture (HLD, LLD, components).** The architecture is written from the locked design, never the other way round.
 
 4. **UI design (UI builds only) — taste → auteur → vendor** (never skip A or B):
 
-   **4a. The brief first (HARD): kit by audience, then one of two briefs.** Pick the kit before anything is designed (U0): the NorthstarOps kit for official ORG work, the KnowledgeGarden kit for Mohan's own surfaces. The ids for each login are on the U0 line of `~/.agents/AGENTS.md`. The screens go in their own dated surface project that inherits the kit.
+   **4a. The brief first (HARD): kit by audience, then one of two briefs.** Pick the brand/design kit before anything is designed: the organisation's kit for official work, a personal kit for the user's own surfaces. Record the kit and its ids in your project's rules file. The screens go in their own dated surface project that inherits the kit.
 
-   - *Marketing page, landing page, portfolio:* Load `frontend-taste`. Emit Design Read one-liner + dials (`DESIGN_VARIANCE` / `MOTION_INTENSITY` / `VISUAL_DENSITY`) + genre/tone from locked PRD.
-   - *Product UI (dashboards, tables, app flows, admin forms):* do not load `frontend-taste`. Its own description excludes product UI, and the kit already fixes what the dials would set. Build the brief from step 3d instead: per screen, the posture (U4, U5) and the step sheet's lines (what it shows, what it says, what they do, when it goes wrong), then the product's house rules. Most packs from this skill are product UI.
+   - *Marketing page, landing page, portfolio:* Load `frontend-taste` (optional skill, not shipped in this kit; without it, write the brief by hand from the PRD). Emit Design Read one-liner + dials (`DESIGN_VARIANCE` / `MOTION_INTENSITY` / `VISUAL_DENSITY`) + genre/tone from locked PRD.
+   - *Product UI (dashboards, tables, app flows, admin forms):* do not load `frontend-taste`. Its own description excludes product UI, and the kit already fixes what the dials would set. Build the brief from step 3d instead: per screen, the posture and the step sheet's lines (what it shows, what it says, what they do, when it goes wrong), then the product's house rules. Most packs from this skill are product UI.
 
    Both kinds: Anti-slop preflight (no Inter-default, purple mesh, invented metrics, em-dashes in UI copy). Write `design/TASTE-BRIEF.md`. The file keeps that name for both kinds, because the validator looks for it.
 
-   **4a′. company-brand vendor (HARD when ORG-facing).** If the PRD is NorthstarOps (internal ops, clinical, customer, ORG dashboard/landing):
+   **4a′. Brand-kit vendor (HARD when the product is brand-facing).** If the PRD is for an organisation with a brand kit (internal ops, customer, dashboard/landing):
    ```bash
-   bash ~/.agents/skills/auteur/scripts/vendor-brand-assets.sh \
+   bash ~/.claude/skills/auteur/scripts/vendor-brand-assets.sh \
      specs/NNN-feature/design/brand
    ```
-   Append to `design/TASTE-BRIEF.md` a `## Brand assets` section listing paths under `design/brand/` + palette from `company-brand`. Load `company-brand/references/AUTEUR-PROMPT-BLOCK.md` for every later auteur call. **Never invent/redraw the ORG emblem.**
+   Append to `design/TASTE-BRIEF.md` a `## Brand assets` section listing paths under `design/brand/` + palette from your brand kit. Load the kit's prompt block for every later auteur call. **Never invent/redraw the brand emblem.**
 
-   **4b. auteur second (HARD).** Screen inventory **from step 3b's entity model and scenario matrix**, never from the PRD narrative directly. One `auteur` call per screen. **Every prompt MUST open with TASTE-BRIEF** (+ ORG brand block when 4a′ applied). First screen creates Claude Design project; later screens use `--project`. Save with `--out specs/NNN-feature/design/`.
+   **4b. auteur second (HARD).** Screen inventory **from step 3b's entity model and scenario matrix**, never from the PRD narrative directly. One `auteur` call per screen. **Every prompt MUST open with TASTE-BRIEF** (+ brand block when 4a′ applied). First screen creates Claude Design project; later screens use `--project`. Save with `--out specs/NNN-feature/design/`.
 
-   **Which tool, by login.** `auteur` runs only on the personal claude.ai login. On the company login it cannot run. There, generate in Claude Design through the tools that `/design-login` points at that login, into a surface project that inherits the company-login copy of the kit, and vendor the files the same way. Wherever this skill says auteur, read the Claude Design route for the login in use. The rules do not change with the route: one screen per call, the brief first, the kit named in the prompt, the server copy as proof. The company-login route had not been run through this skill when this was written.
+   **Which tool, by login.** `auteur` may be available only on some logins or accounts. Where it cannot run, generate in Claude Design through whichever tools that login has, into a surface project that inherits that login's copy of the kit, and vendor the files the same way. Wherever this skill says auteur, read the Claude Design route for the login in use. The rules do not change with the route: one screen per call, the brief first, the kit named in the prompt, the server copy as proof.
 
    **4c. USER LOCK GATE #2** — present packs; iterate until LOCKED. Stamp `ui-flow.md`: `Locked: YYYY-MM-DD by <user>`.
 
@@ -123,12 +123,12 @@ Plus per component: **tier** (which brain-router complexity the worker uses — 
 
 Each component is tagged with a **brain-router complexity** so `/manufacture assemble` dispatches it via the canonical `smart()`/`delegate()` cascade — NOT a hardcoded model. Tags (`cc-multi-brain` L5):
 
-- `cheap` → Grok — mechanical edit, boilerplate, rename, config
-- `code` → Antigravity first, then Claude, then Grok on exhaustion (D17 worker order) — logic, algorithm, standard implementation
-- `adversarial` → the D17 adversary order (Antigravity first for a Claude caller, then Grok; never the caller's own provider), with adversarial review rigor; the review goes to the provider that did not write it (A28) — security-sensitive, tricky control-flow, agentic
+- `cheap` → the cheapest capable model — mechanical edit, boilerplate, rename, config
+- `code` → the router's coder order, falling back on exhaustion — logic, algorithm, standard implementation
+- `adversarial` → the router's adversary order (never the caller's own provider), with adversarial review rigor; the review goes to the provider that did not write it — security-sensitive, tricky control-flow, agentic
 - `native` → Sonnet/Haiku in-session — needs THIS repo's context + tools
 
-The tags are unchanged; `manifest.json` and assemble still use them. Who answers each tag is the router's setting, and under D17 that is Antigravity first for `code` and for `adversarial` from a Claude caller, with Grok the backup. The cascade auto-escalates on `exhausted=true`. A executor-proof spec means even the `cheap` tier can't err — the tier is a cost lever, not a safety net.
+The tags are unchanged; `manifest.json` and assemble still use them. Who answers each tag is the router's setting. The cascade auto-escalates on `exhausted=true`. A executor-proof spec means even the `cheap` tier can't err — the tier is a cost lever, not a safety net.
 
 ## The pack layout (the output contract — Fable & Opus both write exactly this)
 
@@ -137,7 +137,7 @@ specs/NNN-feature/
   prd.md             # Phase 0: objectives · users · functionality · flow · non-goals · metrics + Locked: stamp
   pr-faq.md          # Phase 0: working-backwards announcement + FAQ + Locked: stamp
   design/            # Phase 0: locked auteur mocks, vendored; its data file = the STATE CONTRACT
-  spec.md            # WHAT/WHY + ## End-State + ## Success Criteria (passes spec-gate.sh)
+  spec.md            # WHAT/WHY + ## End-State + ## Success Criteria (has both headings the validator checks)
   architecture.md    # HLD: deep modules, boundaries, dataflow, design-it-twice rationale
   lld.md             # LLD: interfaces, types, signatures, contracts — consumes design/ data contract verbatim
   manifest.json      # MACHINE CONTRACT — components[] · DAG · tier · order (Opus reads this)
@@ -170,12 +170,12 @@ specs/NNN-feature/
 ## Steps (Phase 0 in-session with the user; design half by the planner brain)
 
 1. **Resolve feature slug** (2-4-word kebab) + **next NNN** = `max(specs/NNN)+1` zero-padded.
-2. **S/H/A — author `prd.md` + `pr-faq.md`** (see Phase 0 above + `references/shape.md`).
-3. **REVIEW THE DRAFT WITH THE USER** — call the advisor on the PRD first (A29: `advisor()` on Claude, `delegate(role="adversary")` elsewhere) and bring its points to the user with yours. Then run the AskUserQuestion loop; surface your own weakest points first; revise until the user says the draft is ready to walk. No stamp yet.
+2. **S/H/A — author `prd.md` + `pr-faq.md`** (see Phase 0 above).
+3. **REVIEW THE DRAFT WITH THE USER** — get a second opinion on the PRD first (an advisor tool if you have one, else `delegate(role="adversary")`) and bring its points to the user with yours. Then run the AskUserQuestion loop; surface your own weakest points first; revise until the user says the draft is ready to walk. No stamp yet.
 3.1. **Flows, entities, actors, then the two walks** (Phase 0 steps 3a to 3d). Write `walk/counts.json` after every round.
-3.2. **USER LOCK GATE #1** (Phase 0 step 3e) — `python3 ~/.claude/scripts/walk-check.py specs/NNN-feature` exits 0 first. Then the user explicitly answers LOCKED; stamp `Locked: YYYY-MM-DD by <user>` in both files.
-4. **P — taste → auteur → vendor** (UI builds only) — `design/TASTE-BRIEF.md` via frontend-taste; `auteur` with brief embedded; GATE #2 LOCKED → vendor `design/`, real SoT data-contract, stamp `ui-flow.md`. Backend-only → skip; gate #1 mandatory.
-5. **Diagnose (§9.1)** — read the REAL surfaces (no memory). Prove any claimed gap is real. Design it twice; call the advisor on both options (A29), then pick one with rationale. Write `spec.md` End-State + Success Criteria FIRST, derived from the locked prd.md §Impact, so `spec-gate.sh` passes.
+3.2. **USER LOCK GATE #1** (Phase 0 step 3e) — the walk counts pass first. Then the user explicitly answers LOCKED; stamp `Locked: YYYY-MM-DD by <user>` in both files.
+4. **P — taste → auteur → vendor** (UI builds only) — `design/TASTE-BRIEF.md` via frontend-taste (optional skill, not shipped in this kit; without it, write the brief by hand from the PRD); `auteur` with brief embedded; GATE #2 LOCKED → vendor `design/`, real SoT data-contract, stamp `ui-flow.md`. Backend-only → skip; gate #1 mandatory.
+5. **Diagnose (§9.1)** — read the REAL surfaces (no memory). Prove any claimed gap is real. Design it twice; get a second opinion on both options, then pick one with rationale. Write `spec.md` End-State + Success Criteria FIRST, derived from the locked prd.md §Impact, so the validator's heading check passes.
 6. **Architect** — `architecture.md` then `lld.md`. LLD consumes `design/` data contract **verbatim** (same field names, types, live SoT). **Never re-derive shapes. Never invent a parallel UI system.** HLD names which `design/` files are visual SoT per surface.
 7. **Decompose (§9.2)** — one surface per component; YAGNI + deep modules; each `components/CN.md` has all 7 executor-proof fields + tier + rung + deps.
 
@@ -193,7 +193,7 @@ specs/NNN-feature/
      bash ~/.claude/hooks/manuf-qa-stamp.sh check design-qa specs/NNN-feature --min=A
      ```
      Grade &lt; A → fix pack, re-validate, re-run design-qa. Do not hand off a hole.
-11b. **Cross-pack coherence (MANDATORY when the repo has >1 pack)** — run `python3 ~/.claude/scripts/lint-pack-coherence.py <repo-root>`; must print `COHERENCE: ALL THREADS HOLD`. Checks the seams a single-pack validator can't: T1 gate-chain closure (no orphan FROM-gates), T2 enum/symbol declared-before-use across packs, T3 every Replace-anchor resolves against prior-pack authored code, T4 precondition greps resolvable, T5 component ids unique within each pack + DAGs, T7 golden-thread lifecycle trace (define `specs/golden-thread.json` = ordered [action, from, to] hops for multi-stage products), T8 shared-surface coupling map (any file edited by ≥4 packs = HOTSPOT → that pack's checks MUST rerun the FULL prior suite). This is the two-bridge-heights guard: packs authored in sequence WILL drift at the seams without it (occ-pm 2026-07-06: caught a nonexistent-gate anchor and a prose-only retarget that would have HALTed assembly mid-pack-4). A MISS is a planner bug — fix the SPEC, never the linter.
+11b. **Cross-pack coherence (MANDATORY when the repo has >1 pack)** — run `python3 ~/.claude/skills/manuf-product-design/tools/lint-pack-coherence.py <repo-root>`; must print `COHERENCE: ALL THREADS HOLD`. Checks the seams a single-pack validator can't: T1 gate-chain closure (no orphan FROM-gates), T2 enum/symbol declared-before-use across packs, T3 every Replace-anchor resolves against prior-pack authored code, T4 precondition greps resolvable, T5 component ids unique within each pack + DAGs, T7 golden-thread lifecycle trace (define `specs/golden-thread.json` = ordered [action, from, to] hops for multi-stage products), T8 shared-surface coupling map (any file edited by ≥4 packs = HOTSPOT → that pack's checks MUST rerun the FULL prior suite). This is the two-bridge-heights guard: packs authored in sequence WILL drift at the seams without it (occ-pm 2026-07-06: caught a nonexistent-gate anchor and a prose-only retarget that would have HALTed assembly mid-pack-4). A MISS is a planner bug — fix the SPEC, never the linter.
 12. **Commit + push + PR the pack (end of cycle — MANDATORY).** The pack is a durable
     on-disk artifact (design-discipline §8b) — it must be git-versioned so a fresh
     `/manufacture assemble` session reads it clean, and so a concurrent session can't
@@ -207,7 +207,7 @@ specs/NNN-feature/
     gh pr create --title "specs/NNN: <feature> design pack" --body "<what · scope · pack contents · next: /manufacture assemble NNN-feature>"
     ```
     If the repo has no GitHub remote, commit + push the branch and skip the PR (note it).
-13. **Report** — call the advisor on the finished pack first (A29), fix what it finds, then report created paths + PR URL + grades:
+13. **Report** — get a second opinion on the finished pack first, fix what it finds, then report created paths + PR URL + grades:
     - `manuf-design-qa` grade (must be ≥ A) + stamp at `specs/NNN/.qa/design-qa.json`
     - Next: `/manufacture assemble NNN-feature` (which re-runs design-qa at step 0b, then build, then `manuf-qa` before merge/deploy)
 
@@ -233,7 +233,7 @@ The planner's session ENDS here (Fable dies; or Opus stops). The pack sits in `s
 ## Troubleshooting
 
 - **"Fable returned `stop_reason:"refusal"`"** — the prompt was too prescriptive (micro-steps / caps-lock) or hit a safeguarded topic. Re-run at goal level (state outcome + the output contract, not a step recipe). Headless runners get no auto-reroute — handle refusal explicitly.
-- **"spec-gate blocked the pack"** — spec-gate is retired. `manuf-pack-validate.sh` checks `spec.md` for End-State and Success Criteria headings at pack validation; it does not verify populated content or block spec writes. The planner must fill those FIRST (step 2), backward from the gold, with real content, not [NEEDS CLARIFICATION].
+- **"the validator rejected the pack's spec"** — `manuf-pack-validate.sh` checks `spec.md` for End-State and Success Criteria headings at pack validation; it does not verify populated content or block spec writes. The planner must fill those FIRST (step 2), backward from the gold, with real content, not [NEEDS CLARIFICATION].
 - **"the validator rejected my pack"** — a component is missing one of the 7 executor-proof fields, or a risk has no mitigation/detection, or `manifest.json` DAG is malformed, or a ui_screen lacks a `mock` (legacy `auteur_prompt` still accepted), or Phase 0 is unlocked (prd.md / pr-faq.md missing their `Locked:` stamp, or ui_screens declared with an empty `design/`). The rejection names the exact field. Fix the pack — and NEVER self-stamp a lock the user didn't give; the stamp is reviewed in the pack PR.
 - **"coherence linter reports MISS"** — a cross-pack seam is broken: a Replace-anchor no longer matches prior-pack code (T3), a gate/status symbol is used before its schema pack declares it (T2), or a lifecycle hop was never authored (T7). Fix the offending pack's spec and re-run; do NOT weaken the linter or hand the pack to assemble — the executor will HALT exactly where the linter said.
 - **"Opus re-designed instead of building"** — that's a bug; assemble mode is pure orchestrator. Opus must consume the pack as-authored and HALT on a red check, never patch the plan. Re-run the planner (Fable/Opus) to fix the design.
@@ -330,13 +330,12 @@ State the override in the prompt itself. A precedence rule that lives only in a 
 - `/manufacture` (assemble mode — the build half that consumes this pack)
 - `~/.claude/rules/design-discipline.md` §8 (end-first) + §9 (manufacturing)
 - `~/.claude/rules/code-minimalism.md` (YAGNI ladder) · `/engineering` (Ousterhout deep modules)
-- `frontend-taste` (Design Read + dials + anti-slop — **before** auteur on UI builds)
-- `company-brand` (ORG palette + **self-contained** logos in skill `assets/`; vendor via `scripts/vendor-brand-assets.sh` → `design/brand/`)
-- `auteur` (UI packs — Phase 0 only; prompts embed TASTE-BRIEF + ORG brand block; packs vendored to `design/`)
-- `references/shape.md` (SHAPE framework)
-- `~/.agents/skills/product-walk/references/walk.md` (step 3d: the two walks, the second read, the eight counts, the twelve lessons) · `~/.agents/skills/product-walk/references/principles.md` (the principles every product is written by) · `~/.agents/skills/product-walk/references/cases.md` (three test cases, A21)
+- `frontend-taste` (optional, not shipped in this kit; Design Read + dials + anti-slop — **before** auteur on UI builds)
+- your brand kit skill, if any (palette + **self-contained** logos in its `assets/`; vendor into `design/brand/`)
+- `auteur` (UI packs — Phase 0 only; prompts embed TASTE-BRIEF + brand block; packs vendored to `design/`)
+- `product-walk` skill: `references/walk.md` (step 3d: the two walks, the second read, the eight counts, the twelve lessons) · `references/principles.md` (the principles every product is written by) · `references/cases.md` (three test cases)
 - `hooks/manuf-pack-validate.sh` (G-guard: design/ vendored · data_contract · no dummy CODE tokens)
 - `manuf-design-qa` (plan gaps — HARD before pack handoff / assemble)
 - `manuf-qa` (build/runtime — HARD before merge / deploy)
-- `cc-multi-brain` wiki (brain-router L5 tier routing) · `hooks/spec-gate.sh` (retired 2026-07-31; the heading check now lives in `manuf-pack-validate.sh`)
+- `hooks/manuf-pack-validate.sh` also performs the `spec.md` heading check
 - `hooks/manuf-pack-validate.sh` (the executor-proof G-guard)
