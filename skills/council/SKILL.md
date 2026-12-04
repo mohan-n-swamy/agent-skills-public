@@ -6,15 +6,12 @@ description: |
 
 ---
 
-> **BOUND BY THE COMMUNICATION DOCTRINE — `~/.agents/communication-doctrine.md`. Read it before applying anything below.**
-> **P** give this reader the answer first, then the depth · **C1** one idea, then a period · **C2** simple words when they are exact; do not decorate · **C3** literal first, parallel only if exact · **C4** pieces and order, do not build the picture · **C5** end on the last thing they need · **C6** write, then pass through the canons, then produce.
-> The rules are stated ONCE, in the doctrine. This skill cites the IDs and must not restate them. Writing to the world only. Session replies stay caveman. Any rule below that cannot serve P is decoration — drop it for that case and say so.
 
 # /council — five-advisor peer-review
 
 > Single-judge bias is real. *"Ask Claude if your idea is good, you get a case for it. Ask if it's bad, you get a case against it."* The council fixes this with five advisors trained to disagree with each other and with you, then a peer-review pass before verdict.
 
-> What the council is: it surfaces the *space* of perspectives usually weighed on a question of this shape — five lenses by base-rate, not one verdict. It expands what's considerable; Mohan judges what's right. The chairman's recommendation is the strongest *reading*, not the answer — the dissent log exists because the call is his. (The per-lens voice lives in `advisors/*.md`; the same frequency-discipline applies there.)
+> What the council is: it surfaces the *space* of perspectives usually weighed on a question of this shape — five lenses by base-rate, not one verdict. It expands what's considerable; the user judges what's right. The chairman's recommendation is the strongest *reading*, not the answer — the dissent log exists because the call is his. (The per-lens voice lives in `advisors/*.md`; the same frequency-discipline applies there.)
 
 ## When to use
 
@@ -41,18 +38,18 @@ description: |
 
 You will execute three layers — DO NOT collapse them:
 
-### Layer 1 — Parallel advisor dispatch (two providers, A28)
+### Layer 1 — Parallel advisor dispatch (two providers)
 
-Five SEPARATE `mcp__brain-router__delegate` calls in one message, one per lens. Never fold the five lenses into one call: one call is one provider and one voice (the 2026-11-07 run did that and failed lean-rig A2). Router roles per DECISIONS D16; the router picks the backend, you never name it.
+Five SEPARATE delegate calls in one message (for example via the optional mcp-brain-router tool, or any equivalent that can reach more than one model provider), one per lens. Never fold the five lenses into one call: one call is one provider and one voice. The router picks the backend; you never name it.
 
 | Lens | `role` |
 |---|---|
-| contrarian, first-principles | `adversary` (D17 order, never the caller's provider; Antigravity first for Claude) |
-| expansionist, outsider, executor | `worker` (Antigravity, Claude, then Grok) |
+| contrarian, first-principles | `adversary` (never the caller's own provider) |
+| expansionist, outsider, executor | `worker` (any available provider, then Claude) |
 
 Each call: `orchestrator=<host>`, `mode="agentic"` (chat was removed), `cwd=<absolute cwd>`, and a self-contained `prompt` made of the user's full question, the text of `advisors/<lens>.md`, and "reply with the verdict only, ≤200 words, in the file's format". Write each reply to `<cwd>/.council-temp/<timestamp>/<lens>.md` with a first line `backend: <backend field of the result>`.
 
-Gate before Layer 2: the five `backend` values must show at least two providers (grok, antigravity and anthropic count as one each). If not, re-run the offending lens once with the other role. If two providers still do not show, or the router is down, or a lens returns a terminal error, run the lens natively (a `general-purpose` Agent on Claude, the current session on Codex), mark it `backend: native-<host provider>`, and state in the chairman output that A28 was not met. Do not retry further.
+Gate before Layer 2: the five `backend` values must show at least two providers (each distinct provider counts as one). If not, re-run the offending lens once with the other role. If two providers still do not show, or the router is down, or a lens returns a terminal error, run the lens natively (a `general-purpose` Agent on Claude, the current session on Codex), mark it `backend: native-<host provider>`, and state in the chairman output that the two-provider requirement was not met. Do not retry further.
 
 ### Layer 2 — Peer-review pass (file handoff)
 

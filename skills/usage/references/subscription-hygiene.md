@@ -119,7 +119,7 @@ log show --predicate 'process == "launchd"' --last 12h 2>/dev/null | grep -i "cl
 For each Claude-calling job, verify it uses an appropriate model:
 - `daily-brief.py` — should use Sonnet (not Fable 5.2)
 - `transcript-distill.py` — should use Sonnet or Haiku
-- `people-desk-sync.py` — should use Haiku
+- `directory-sync.py` — should use Haiku
 - `email-distill.py` — should use Haiku or Sonnet
 
 If any automation job uses `claude-fable-5` or defaults to the expensive tier → flag as action item to update ANTHROPIC_MODEL in the plist.

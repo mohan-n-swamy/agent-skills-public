@@ -38,7 +38,7 @@ Result: fewer new tokens per call vs naive full-dump; cached prefix stays a hit.
 
 ### Example 2 — work project, API key (items 1-11)
 
-User asks: *"Build a worker that classifies 8K historical VOC complaints into 12 themes."*
+User asks: *"Build a worker that classifies 8K historical customer complaints into 12 themes."*
 
 Apply checklist:
 - **Item 1**: bounded-vocabulary classification → Haiku (NOT Sonnet — 12 classes is well-structured)

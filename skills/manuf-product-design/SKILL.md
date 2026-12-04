@@ -2,20 +2,17 @@
 name: manuf-product-design
 pillar: rigor
 description: |
-  Use WHEN planning a non-trivial build BEFORE any code — so any `coder` role worker can assemble it without inventing UI or data. STARTS with a hard-gated PRODUCT phase: PRD + PR-FAQ drafted WITH the user, then **the two walks** (each person backward, each step forward, a second read by another provider, done as counts checked by a script), then the user's LOCK, then the brief (kit by audience; frontend-taste for marketing pages only), then **auteur packs** worked backward from the PRD flow (user-locked; vendored into design/; data file = state contract). Only then authors the executor-proof PRODUCT-DESIGN PACK (HLD/LLD/decomposition) that **implements those packs faithfully** — no hand-rolled CSS, no dummy values for production paths. All delegated passes route through `mcp-brain-router` roles (`thinker` / `adversary` / `coder` / `qa`) — never hardcode model names. Pack lands in specs/NNN-feature/, consumed by `/manufacture assemble`. SKIP WHEN: trivial change (/manuf-change-request) or pack exists (/manufacture assemble). Also the way in for a large product whose PRD already exists and carries the owner's rulings: it starts at the walk, not at PRD authoring. Triggers: "walk the PRD", "backward and forward walk", "/manufacture product-design", "author a product-design pack", "design pack", "executor-proof plan", "HLD LLD spec this", "PRD this", "product pass".
+  Use WHEN planning a non-trivial build BEFORE any code, so a cheaper coder model can assemble it without inventing UI or data. Starts with a hard-gated PRODUCT phase: PRD + PR-FAQ drafted WITH the user, then the two walks (each person backward, each step forward, a second read by another provider, checked as counts by a script), then the user's LOCK, then real screen designs the user locks. Only then authors the executor-proof pack (HLD, LLD, one spec per component) in specs/NNN-feature/ that implements those designs faithfully, for /manufacture assemble. SKIP WHEN: trivial change, or a pack already exists (/manufacture assemble). Also the way in when a PRD already exists: it starts at the walk. Triggers: "walk the PRD", "/manufacture product-design", "author a product-design pack", "design pack", "executor-proof plan", "HLD LLD spec this", "PRD this", "product pass".
 ---
 
-> **BOUND BY THE COMMUNICATION DOCTRINE — `~/.agents/communication-doctrine.md`. Read it before applying anything below.**
-> **P** give this reader the answer first, then the depth · **C1** one idea, then a period · **C2** simple words when they are exact; do not decorate · **C3** literal first, parallel only if exact · **C4** pieces and order, do not build the picture · **C5** end on the last thing they need · **C6** write, then pass through the canons, then produce.
-> The rules are stated ONCE, in the doctrine. This skill cites the IDs and must not restate them. Writing to the world only. Session replies stay caveman. Any rule below that cannot serve P is decoration — drop it for that case and say so.
 
 # manuf-product-design — author a executor-proof product-design pack
 
-> The **planning half** of the Manufacturing Protocol. Where `/manufacture` (§9 change-mode) starts at Diagnose assuming a design exists, THIS produces that design — the full HLD/LLD/decomposition/UI-flow/risk pack — so granular the executor is a typist, not a thinker. Companion: `/manufacture assemble` (the build half). Canon: `~/.claude/rules/design-discipline.md` §8 (end-first) + §9 (manufacturing).
+> The **planning half** of the Manufacturing Protocol. Where `/manufacture` (§9 change-mode) starts at Diagnose assuming a design exists, THIS produces that design — the full HLD/LLD/decomposition/UI-flow/risk pack — so granular the executor is a typist, not a thinker. Companion: `/manufacture assemble` (the build half). Canon: end-first design (§8) + the Manufacturing Protocol (§9, see `/manufacture`).
 >
-> **Shared skill tree:** this file lives under `~/.agents/skills/` (hardlinked to `~/.claude/skills/`). Claude · Codex · Grok all load it — edit here once.
+> **Install location:** `~/.claude/skills/manuf-product-design/`.
 
-## Canonical UI pipeline (HARD — named failure modes 2026-07-19)
+## Canonical UI pipeline (HARD — named failure modes)
 
 ```
 PRD + PR-FAQ DRAFTED WITH THE USER  ⇄  revisions write BACK here all the way down
@@ -28,9 +25,9 @@ SCREEN LIST                    (derived from flows — never authored directly)
         ↓
 THE TWO WALKS + SECOND READ    (3d — reads the flows and the screen list, in words; eight counts at zero before any screen is drawn)
         ↓
-USER LOCK #1                   (3e — PRD + PR-FAQ, only after `walk-check.py` exits 0)
+USER LOCK #1                   (3e — PRD + PR-FAQ, only after the walk counts are all zero)
         ↓
-BRIEF           (kit by audience, U0; product UI: from the step sheets · marketing: frontend-taste §0 Design Read + three dials → design/TASTE-BRIEF.md)
+BRIEF           (kit by audience, U0; product UI: from the step sheets · marketing: frontend-taste (optional skill, not shipped in this kit; without it, write the brief by hand from the PRD) §0 Design Read + three dials → design/TASTE-BRIEF.md)
         ↓
 PROMPT AUDIT    (adversarial, BEFORE any slot is spent — see §Prompt audit)
         ↓
@@ -57,24 +54,24 @@ HLD / LLD / components / ui-flow     (implement design/ FAITHFULLY on first pass
 
 ## The core idea (read this first)
 
-**Intelligence lives in the PLAN, not the executor.** (Ousterhout: pull complexity downward — into the deep module, away from the caller.) The planner brain (Fable → Opus) absorbs ALL the design complexity so each component's interface becomes trivially shallow: exact file, verbatim code, exact command, expected output. A component spec is **executor-proof** when it has *zero degrees of freedom* — every decision pre-made, every check pre-written. If the executor must *decide* anything, the plan failed → split the component smaller.
+**Intelligence lives in the PLAN, not the executor.** (pull complexity downward — into the deep module, away from the caller.) The planner brain (Fable → Opus) absorbs ALL the design complexity so each component's interface becomes trivially shallow: exact file, verbatim code, exact command, expected output. A component spec is **executor-proof** when it has *zero degrees of freedom* — every decision pre-made, every check pre-written. If the executor must *decide* anything, the plan failed → split the component smaller.
 
 ## Swappable brain — one job, one contract, different model
 
 Use the **maximum effort each tier supports**. Order is fixed: Fable → Opus.
 
-**A30 (Mohan, 2026-11-23): two providers only, Grok and Claude.** Codex, GLM, DeepSeek and Kimi are out of every role, so Codex left this order and the worker tiers below. A30 is in pull request dotagents#49 and the router change in mcp-brain-router#19, both his to merge. Until he merges them, A30 is his ruling in a pull request and not yet doctrine on main. This skill follows the ruling.
+**Provider policy:** use whichever providers your router config allows. Keep the author and the reviewer on different providers.
 
 | Brain | Runs | Prompt style | When |
 |---|---|---|---|
 | **`thinker` role** | `mcp-brain-router delegate --role thinker` | goal-level planning & architecture | primary |
-| **`adversary` role** | `mcp-brain-router delegate --role adversary` | cross-provider critique (A28) | review |
+| **`adversary` role** | `mcp-brain-router delegate --role adversary` | cross-provider critique | review |
 
 The **output contract is identical** — Opus at assemble-time can't tell (and doesn't care) which brain authored the pack. Fable is a delegation model: rigid step-by-step prompts DEGRADE it and can trigger `stop_reason:"refusal"`. So this skill states the JOB and the OUTPUT CONTRACT at goal level; the granularity is enforced on the DELIVERABLE (the executor-proof validator), never by micro-scripting the planner's reasoning.
 
-**Fable API runner must:** delete `temperature`/`top_p`/`top_k`/`budget_tokens`/`thinking:disabled` (all 400 on Fable 5.2); use `effort` param (max); handle `stop_reason:"refusal"` (headless = no auto-reroute) → on refusal/exhaustion, go to **Opus 5.5** in-session. A review of the planner's work still crosses providers (A28): it goes to Grok.
+**Fable API runner must:** delete `temperature`/`top_p`/`top_k`/`budget_tokens`/`thinking:disabled` (all 400 on Fable 5.2); use `effort` param (max); handle `stop_reason:"refusal"` (headless = no auto-reroute) → on refusal/exhaustion, go to **Opus 5.5** in-session. A review of the planner's work still crosses providers: it goes to a second model provider.
 
-## Where to start (2026-11-23)
+## Where to start
 
 Start where the product is. Do not redo what the owner already ruled.
 
@@ -82,10 +79,10 @@ Start where the product is. Do not redo what the owner already ruled.
 |---|---|---|---|
 | An idea, no PRD | Phase 0 step 0 | nothing | everything below |
 | A PRD that exists and carries the owner's rulings, not locked (adopted from someone else, or generated from a model) | Step 0, with the PRD and each ruling as TRACE rows. Then 3a. | Step 1, and the solution brief in step 2. Do not rewrite the PRD. `pr-faq.md` is still written, from the PRD. | The principles file, locked. Steps 3a to 3c as a map of that PRD. Step 3d. Then lock gate #1. |
-| A locked PRD, with step 3d's counts at zero (`walk-check.py` exits 0) | Step 4 | Steps 0 to 3e | Lock gate #2 and everything after |
+| A locked PRD, with step 3d's counts at zero (the walk check passes) | Step 4 | Steps 0 to 3e | Lock gate #2 and everything after |
 
-**An adopted PRD is not a locked PRD.** Only the owner locks it, and he locks it after the walk, not before.
-The owner's rulings keep their ids. What this skill adds is a draft with a draft id, never shown as his.
+**An adopted PRD is not a locked PRD.** Only the owner locks it, and the owner locks it after the walk, not before.
+The owner's rulings keep their ids. What this skill adds is a draft with a draft id, never shown as the owner's.
 `pr-faq.md` is still written, from the PRD, because `manuf-pack-validate.sh` checks both stamps.
 
 **A product too big for one `specs/NNN-feature/` folder is sliced, and the skill runs once per slice.**
@@ -93,16 +90,15 @@ Keep one folder for the whole product: its PRD, principles, map (3a to 3c) and w
 Then slice for design and build. The first slice is a thin path: one life stage end to end, with every actor, step and screen it touches, down to real data.
 Run steps 4 to 13 once per slice, each in its own `specs/NNN-slice/` pack. Its TRACE rows point at the product folder. Step 11b and `specs/golden-thread.json` are then mandatory.
 The validator checks each pack on its own, so a slice's `prd.md` is that slice's part of the locked PRD, extracted and not rewritten, and stamped by the owner.
-No slice pack had been built this way when this was written.
 
 ## Phase 0 — PRODUCT (hard-gated, interactive, before ANY architecture)
 
-The failing pattern this kills: designing architecture off a fuzzy goal, generating UI at assemble-time, discovering the product was wrong after components are built. Instead: **work backward from the product.** Phase 0 implements the **SHAPE** framework (S Specify-Impact · H Highlight-Problem · A Articulate-Solution · P Prototype-&-Prove; E Execute-Evaluate-Embed = the design half + assemble). Full framework, actor roles, and stage table: `references/shape.md`. SHAPE is mandatory for Tools & Systems; the Tool-vs-System call is made at A and recorded in prd.md. **For packs with UI screens, no engineering handover without a working prototype. Backend-only packs hand over without one.** Phase 0 always runs in-session (needs the user); the swappable planner brain takes over only AFTER the locks.
+The failing pattern this kills: designing architecture off a fuzzy goal, generating UI at assemble-time, discovering the product was wrong after components are built. Instead: **work backward from the product.** Phase 0 runs in stages: S specify the impact · H highlight the problem · A articulate the solution · P prototype and prove; then E, execute and evaluate, is the design half plus assemble. The Tool-vs-System call is made at A and recorded in prd.md. **For packs with UI screens, no engineering handover without a working prototype. Backend-only packs hand over without one.** Phase 0 always runs in-session (needs the user); the swappable planner brain takes over only AFTER the locks.
 
-0. **TRACE — before the PRD (HARD, 2026-09-27).** Write `TRACE.md`: every approved upstream item (concept pages, PR-FAQ, decisions, research, Mohan's notes) as one row `| C-NN | source path:line | item | CARRY |`. Every later artifact that implements an item carries its ID literally: `prd.md`, then the design prompts (`ui-flow.md`, `design/*.md`, `design/prompts/`), then the contract (`lld.md`, `architecture.md`, `components/`). If the pack keeps prompts or contracts elsewhere (`prompts/*.txt`, `pack/*/lld.md`), declare them: `Stage design: prompts/*.txt, ui-flow.md`. A backend-only pack says `Stage design: none — <reason>`. An item can leave a stage only as `DROPPED at <stage>: <reason> — approved by Mohan YYYY-MM-DD, decision: <file>`, and the decision file needs the line `Approved: drop <ID> at <stage> by Mohan <same date>`. Only Mohan approves a drop. A second model (A28) checks that the extraction missed nothing. Its report is the `Extraction review:` file, with `Result: PASS` and `Table: <sha>` (print it with `trace-check.py <spec> --table-sha`), so any later change to the table needs a new review. Enforced by `~/.claude/scripts/trace-check.py`. The trace-lock gate refuses a PRD `Locked:` stamp while an ID is missing, and after the lock it refuses any edit that would leave an approved ID out of that file's stage. `manuf-pack-validate.sh` §7 refuses assemble. Why: spec 219's PRD collapsed the approved station-level lab floor (§7.5), and every design prompt came from that PRD, so the concept never reached a screen. Limit: the gate catches a silent drop, not a deliberate one. An ID pasted into a comment passes, so carry the ID where the item is actually specified.
+0. **TRACE — before the PRD (HARD).** Write `TRACE.md`: every approved upstream item (concept pages, PR-FAQ, decisions, research, the user's notes) as one row `| C-NN | source path:line | item | CARRY |`. Every later artifact that implements an item carries its ID literally: `prd.md`, then the design prompts (`ui-flow.md`, `design/*.md`, `design/prompts/`), then the contract (`lld.md`, `architecture.md`, `components/`). If the pack keeps prompts or contracts elsewhere (`prompts/*.txt`, `pack/*/lld.md`), declare them: `Stage design: prompts/*.txt, ui-flow.md`. A backend-only pack says `Stage design: none — <reason>`. An item can leave a stage only as `DROPPED at <stage>: <reason> — approved by the user YYYY-MM-DD, decision: <file>`, and the decision file needs the line `Approved: drop <ID> at <stage> by the user <same date>`. Only the user approves a drop. A second model checks that the extraction missed nothing. Its report is the `Extraction review:` file, with `Result: PASS` and `Table: <sha>` (a hash of the table), so any later change to the table needs a new review. Enforce this with a trace-check script if you keep one (print the table hash with e.g. `trace-check.py <spec> --table-sha`). A trace-lock gate, if you run one, should refuse a PRD `Locked:` stamp while an ID is missing, and after the lock refuse any edit that would leave an approved ID out of that file's stage. `manuf-pack-validate.sh` §7 refuses assemble. Why: a PRD can silently collapse an approved concept, and every design prompt then comes from that PRD, so the concept never reaches a screen. Limit: the gate catches a silent drop, not a deliberate one. An ID pasted into a comment passes, so carry the ID where the item is actually specified.
 1. **S+H — PRD** — `prd.md`: §Impact (objective + subjective metrics — what should change, move, feel different), §Problem (evidence + baseline data — who, when), FULL functionality, end-to-end flow, non-goals. Nothing downstream may exist that the PRD doesn't imply.
 2. **A — Solution brief + PR-FAQ** — prd.md §Solution (plain English · minimum UX · data sources · AI capability used · what it does NOT do · **Tool-vs-System decision**) + `pr-faq.md`: working-backwards announcement + FAQ (customer + internal hard questions).
-3. **REVIEW THE DRAFT WITH THE USER (forced iteration, no stamp yet)** — present PRD + PR-FAQ via AskUserQuestion. Minimum ONE critique round — never accept first-pass approval without surfacing your own weakest points. Loop revise→re-present until the user says the draft is ready to walk. Nothing is stamped here. The lock is step 3e, after the walk (2026-11-23, at Mohan's word: the PRD is complete when the two walks meet, so it is locked after them).
+3. **REVIEW THE DRAFT WITH THE USER (forced iteration, no stamp yet)** — present PRD + PR-FAQ via AskUserQuestion. Minimum ONE critique round — never accept first-pass approval without surfacing your own weakest points. Loop revise→re-present until the user says the draft is ready to walk. Nothing is stamped here. The lock is step 3e, after the walk (2026-11-23, at the user's word: the PRD is complete when the two walks meet, so it is locked after them).
 3a. **FLOW ENUMERATION FOR EVERY STAKEHOLDER (HARD — the FIRST derivation, before entities, before screens).**
 
    **The flows are the primary artifact. The screen list is derived from them, never the other way round.** A screen inventory written straight from the PRD narrative covers the moments the narrative happened to mention. Flows enumerated per stakeholder cover the work people actually do.

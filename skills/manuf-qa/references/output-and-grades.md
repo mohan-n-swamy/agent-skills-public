@@ -46,8 +46,8 @@ Stamp path: `specs/NNN-feature/.qa/manuf-qa.json`.
 
 | Gate | Min grade | When |
 |---|---|---|
-| **Merge / implementation PR** | **A** | End of manufacture; `manuf-merge-qa-gate.sh` |
-| **Prod deploy** | **A+++** + stamp `--env=prod` | Before ship; `manuf-prod-qa-gate.sh` |
+| **Merge / implementation PR** | **A** | End of manufacture; your own merge gate (optional) |
+| **Prod deploy** | **A+++** + stamp `--env=prod` | Before ship; your own prod gate (optional) |
 
 ```bash
 # merge floor

@@ -8,9 +8,6 @@ description: >
   "stop narrating" / "text only" / "turn off voice".
 ---
 
-> **BOUND BY THE COMMUNICATION DOCTRINE — `~/.agents/communication-doctrine.md`. Read it before applying anything below.**
-> **P** give this reader the answer first, then the depth · **C1** one idea, then a period · **C2** simple words when they are exact; do not decorate · **C3** literal first, parallel only if exact · **C4** pieces and order, do not build the picture · **C5** end on the last thing they need · **C6** write, then pass through the canons, then produce.
-> The rules are stated ONCE, in the doctrine. This skill cites the IDs and must not restate them. Writing to the world only. Session replies stay caveman. Any rule below that cannot serve P is decoration — drop it for that case and say so.
 
 # /narrate — live spoken progress
 
@@ -22,10 +19,10 @@ Voice is a session mode. Once on, keep speaking until the user turns it off. A n
 
 Pick the first binary that exists: `sayit`, else `say`. Check once per session.
 
-```zsh
-sayit "Short update." >/dev/null 2>&1 &!
+```sh
+( sayit "Short update." >/dev/null 2>&1 & )
 # fallback:
-say "Short update." >/dev/null 2>&1 &!
+( say "Short update." >/dev/null 2>&1 & )
 ```
 
 The `>/dev/null 2>&1 &!` suffix is mandatory. Never foreground. Never wait for playback. Never treat TTS as task success.

@@ -1,6 +1,6 @@
 # Executor Pack Template
 
-Every dispatch to a weaker executor (Grok / Antigravity / Haiku) carries this pack. Frontier orchestrators get less structure; executors get more — this is the more.
+Every dispatch to a weaker executor (a smaller or cheaper model) carries this pack. Frontier orchestrators get less structure; executors get more — this is the more.
 
 ```
 TASK: <one sentence, imperative>

@@ -50,7 +50,7 @@ The most effortless contact is the one that never had to happen — eliminate th
 ---
 
 ## Maps to Mohan's doctrine & NorthstarOps
-- **Reduce effort / disloyalty drivers** = directly applicable to ORG diagnostics journey (booking → phlebo → report → support); CES as an ORG service metric alongside NPS.
+- **Reduce effort / disloyalty drivers** = directly applicable to a service journey (booking → visit → result → support); CES as an ORG service metric alongside NPS.
 - **Journey map / service blueprint** = the probe-real-data + hypothesis-graph of a service (map the whole frontstage/backstage before fixing one touchpoint).
 - **Experience engineering / advocacy language** = bluf + writing-style for service copy ("here's what I *can* do").
 - **Co-create + evidence + prototype** = rigor (V-gate the design with real users before rollout); pairs with Switch (leadership) for rolling the change out.

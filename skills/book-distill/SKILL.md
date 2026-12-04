@@ -1,23 +1,20 @@
 ---
 name: book-distill
-description: Distill a book/PDF/doc into a grounded, on-demand Claude skill (Mohan's rig over book-to-skill). Extract → parallel chapter synthesis → glossary/patterns/cheatsheet → wire index → OB-capture. Fold-by-domain, never one-skill-per-book.
+description: Distill a book/PDF/doc into a grounded, on-demand Claude skill (the user's rig over book-to-skill). Extract → parallel chapter synthesis → glossary/patterns/cheatsheet → wire index → OB-capture. Fold-by-domain, never one-skill-per-book.
 pillar: effectiveness
 argument-hint: <path-to-doc>... [target-skill-slug]
 ---
 
-> **BOUND BY THE COMMUNICATION DOCTRINE — `~/.agents/communication-doctrine.md`. Read it before applying anything below.**
-> **P** give this reader the answer first, then the depth · **C1** one idea, then a period · **C2** simple words when they are exact; do not decorate · **C3** literal first, parallel only if exact · **C4** pieces and order, do not build the picture · **C5** end on the last thing they need · **C6** write, then pass through the canons, then produce.
-> The rules are stated ONCE, in the doctrine. This skill cites the IDs and must not restate them. Writing to the world only. Session replies stay caveman. Any rule below that cannot serve P is decoration — drop it for that case and say so.
 
-# /book-distill — book → grounded skill (Mohan's rig)
+# /book-distill — book → grounded skill (the user's rig)
 
-Mohan's adaptation of `book-to-skill`. Reuses its `extract.py` (upstream updates flow); encodes HIS conventions on top: **fold-by-domain**, **OB-capture**, **pillar frontmatter**, **parallel orchestrator-writes** (dodges the SendMessage gap + routes skill-directory writes through the main session by workflow discipline).
+the user's adaptation of `book-to-skill`. Reuses its `extract.py` (upstream updates flow); encodes HIS conventions on top: **fold-by-domain**, **OB-capture**, **pillar frontmatter**, **parallel orchestrator-writes** (dodges the SendMessage gap + routes skill-directory writes through the main session by workflow discipline).
 
 Args: `<path-to-doc>...` (one or more; PDF/EPUB/DOCX/TXT/MD/HTML/RTF/MOBI) and optional final `target-skill-slug` (existing skill to FOLD into, or new slug).
 
 ## Pillars this honors
 - **Fold-by-domain, not one-per-book** (anti-fracture). One `distributed-systems` skill folds DDIA + papers; don't spawn 50 thin skills. Before creating new, check for an existing domain skill to fold into.
-- **OB-capture is mandatory** (the compounding move). A book read once must become queryable across every surface, not just CC.
+- **Notes capture is recommended** (the compounding move). A book read once must become queryable across every surface, not just CC.
 - **Source→claim** (Truth). Chapters extracted from the actual file, never training-data recall.
 
 ## Step 1 — Classify + extract
@@ -43,7 +40,7 @@ grep -niE "^\s*(chapter|part|introduction|conclusion)" "$FT"   # markers
 ## Step 4 — Decide target (fold vs new)
 - If `target-skill-slug` given AND exists → **fold** into `~/.claude/skills/<slug>/` (add `chapters/`, merge glossary/patterns/cheatsheet, append index).
 - If not given → propose the domain skill to fold into (list existing book-grounded skills) OR a new `author-concept` slug. **Default to folding** if a domain skill fits.
-- New skill frontmatter MUST carry `pillar:` and a description matching Mohan's voice.
+- New skill frontmatter MUST carry `pillar:` and a description matching the user's voice.
 
 ## Step 5 — Chapter synthesis (CODEX-DEFAULT, token-saving)
 
@@ -75,8 +72,8 @@ Orchestrator Reads + Writes them into the skill dir. (Fallback: orchestrator syn
 ## Step 7 — Wire the index
 Edit the target `SKILL.md` to add a **Book-Grounded Reference Layer** section: Chapter Index table (links to chapters/) + Topic Index (alphabetical term → chapter) + Supporting Files links. If folding into an existing applied-lens skill, KEEP the lens as the front door; the book layer is on-demand depth. Front-load SKILL.md (<4000 tok body); compaction truncates from the end.
 
-## Step 8 — OB-capture (MANDATORY — the compounding move)
-Call `mcp__openbrain__capture_thought` with a dense `REFERENCE —` summary of the book's named frameworks + their when/how + how they map to Mohan's doctrine. This makes the book queryable across bot/web/all sessions, not just CC.
+## Step 8 — Capture to your notes (recommended — the compounding move)
+Save a dense `REFERENCE —` summary of the book's named frameworks + their when/how + how they map to the user's own principles into your notes system (if you have one). This makes the book findable in later sessions, not just this one.
 
 ## Step 9 — Verify + report
 V-gate: `ls chapters/*.md | wc -l` == chapter count · no empty files · all SKILL.md links resolve. Report: files written, framework count, OB-capture confirmation, fold-or-new decision.
